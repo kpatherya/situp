@@ -384,14 +384,11 @@ def main(args):
                 bad_posture_duration = 0
             if (bad_posture_duration >= bad_posture_threshold and current_time - last_notification_time >= notification_cooldown):
                 conn = http.client.HTTPSConnection("api.pushover.net:443")
-                """ for Kausar's phone, wink-wink """
-                # User key: upc7noc9xcf417q66qk8stmo2akvc7
-                # Token: air5p7k39oc8ja6hdoqwyok53dtg3v
                 # make POST request to send message
                 conn.request("POST", "/1/messages.json",
                 urllib.parse.urlencode({
-                    "token": "air5p7k39oc8ja6hdoqwyok53dtg3v",
-                    "user": "upc7noc9xcf417q66qk8stmo2akvc7",
+                    "token": os.environ["PUSHOVER_TOKEN"],
+                    "user": os.environ["PUSHOVER_USER"],
                     "title": "Posture Alert!",
                     "message": "Yo sit up straight!",
                     "url": "",

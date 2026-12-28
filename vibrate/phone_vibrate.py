@@ -1,8 +1,9 @@
+import os
 from pyicloud import PyiCloudService
 import keyring
 
 # Your Apple ID
-apple_id = "kausarpatheryaa@gmail.com"
+apple_id = os.environ["ICLOUD_APPLE_ID"]
 
 # Get an app-specific password from keyring
 app_specific_password = keyring.get_password("pyicloud", apple_id)
