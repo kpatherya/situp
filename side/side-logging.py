@@ -70,7 +70,7 @@ frame_size = (width, height)
 fourcc = cv2.VideoWriter_fourcc(*'mp4v')
 
 # Initalize video writer
-video_output = cv2.VideoWriter('videos\kausar-posture-output.mp4', fourcc, fps, frame_size)
+video_output = cv2.VideoWriter(output_file_path, fourcc, fps, frame_size)
 print('Video writer initialized')
 
 print("Status:", fps, width, height, frame_size, fourcc)
