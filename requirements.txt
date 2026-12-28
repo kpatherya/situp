@@ -25,11 +25,11 @@ keyring==25.5.0
 keyrings.alt==5.0.2
 kiwisolver==1.4.7
 matplotlib==3.9.2
-mediapipe==0.10.14
+mediapipe==0.10.15
 ml_dtypes==0.5.0
 more-itertools==10.5.0
 mss==9.0.2
-numpy==2.1.2
+numpy==1.26.4
 opencv-contrib-python==4.10.0.84
 opt_einsum==3.4.0
 packaging==24.1
@@ -47,6 +47,7 @@ pywin32-ctypes==0.2.3
 pyzmq==26.2.0
 requests==2.32.3
 scipy==1.14.1
+setuptools==75.1.0
 seaborn==0.13.2
 simplejpeg==1.7.6
 six==1.16.0
