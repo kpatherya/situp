@@ -1,23 +1,15 @@
 # import modules
 import http.client, urllib
+import os
 
 # create connection
 conn = http.client.HTTPSConnection("api.pushover.net:443")
 
-""" for Kausar's primary phone """
-# User key: REMOVED_PUSHOVER_KEY
-# Token: REMOVED_PUSHOVER_KEY
-""" for Kausar's secondary phone """
-# User key: REMOVED_PUSHOVER_KEY
-# Token key: REMOVED_PUSHOVER_KEY
-''' Justins phone '''
-# User key: REMOVED_PUSHOVER_KEY
-# Token key: REMOVED_PUSHOVER_KEY
 
 conn.request("POST", "/1/messages.json",
   urllib.parse.urlencode({
-    "token": "REMOVED_PUSHOVER_KEY",
-    "user": "REMOVED_PUSHOVER_KEY",
+    "token": os.environ["PUSHOVER_TOKEN"],
+    "user": os.environ["PUSHOVER_USER"],
     "title": "Kausar Patherya",
     "message": "I think this is finally working",
     "url": "",

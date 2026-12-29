@@ -50,6 +50,7 @@ file_name = os.path.join(current_dir, '..', 'videos', 'kausar-posture-input.mp4'
 file_name = os.path.normpath(file_name)
 print(f"Input video file location: {file_name}")
 cap = cv2.VideoCapture(file_name)
+output_file_path = os.path.join(current_dir, '..', 'videos', 'kausar-posture-output.mp4')
 
 # Meta
 fps = int(cap.get(cv2.CAP_PROP_FPS))
@@ -59,7 +60,7 @@ frame_size = (width, height)
 fourcc = cv2.VideoWriter_fourcc(*'mp4v')
 
 # Initalize video writer
-video_output = cv2.VideoWriter('videos\kausar-posture-output.mp4', fourcc, fps, frame_size)
+video_output = cv2.VideoWriter(output_file_path, fourcc, fps, frame_size)
 
 print("Status:", fps, width, height, frame_size, fourcc)
 

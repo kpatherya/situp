@@ -505,24 +505,15 @@ def main(args):
                 if (modality != "none" and bad_posture_duration >= bad_posture_threshold and current_time - last_notification_time >= notification_cooldown):
                     conn = http.client.HTTPSConnection("api.pushover.net:443")
                     
-                    """ for Kausar's primary phone """
-                    # User key: REMOVED_PUSHOVER_KEY
-                    # Token: REMOVED_PUSHOVER_KEY
-                    """ for Kausar's secondary phone """
-                    # User key: REMOVED_PUSHOVER_KEY
-                    # Token key: REMOVED_PUSHOVER_KEY
-                    ''' Justins phone '''
-                    # User key: REMOVED_PUSHOVER_KEY
-                    # Token key: REMOVED_PUSHOVER_KEY
                     
                     # Setting destination user and token based on modality
                     if modality == "vibrate":
-                        token = "REMOVED_PUSHOVER_KEY"
-                        user = "REMOVED_PUSHOVER_KEY"
+                        token = os.environ["PUSHOVER_VIBRATE_TOKEN"]
+                        user = os.environ["PUSHOVER_VIBRATE_USER"]
                         sound = "vibrate"
                     else:   # "ding"
-                        token = "REMOVED_PUSHOVER_KEY"
-                        user = "REMOVED_PUSHOVER_KEY"
+                        token = os.environ["PUSHOVER_DING_TOKEN"]
+                        user = os.environ["PUSHOVER_DING_USER"]
                         sound = "default"
                     
                     # make POST request to send message (vibration/ding)
